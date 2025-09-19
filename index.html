@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>کراپر تصویر</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+    <h2>کراپر تصویر</h2>
+    <hr>
+    <div class="dropzone" id="dropzone"></div>
+    <input type="file" accept="image/png, image/gif, image/jpeg" id="imageFileUpload" hidden />
+    <input type="file" id="mainUploader" name="imag" style="display:none;" />
+    <hr>
+    <h2>تصویر کراپ شده</h2>
+    <div id="previewImageContainer">
+        <img id="previewImage" src="#" alt="تصویر نهایی" />
+    </div>
+    <div id="cropModal">
+        <div id="modalContent">
+            <div id="container">
+                <img id="modalImage" src="" />
+                <div id="cropBox">
+                    <div id="cropSize">200×200</div>
+                    <div id="resizeHandle"></div>
+                </div>
+            </div>
+            <br>
+            <button type="button" class="modal-btn" id="confirmCrop">تایید کراپ</button>
+            <button type="button" class="modal-btn" id="cancelCrop">لغو</button>
+        </div>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

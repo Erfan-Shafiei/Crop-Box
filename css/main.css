@@ -1,0 +1,278 @@
+:root {
+    --primary: #0078d4;
+    --secondary: #00c6ff;
+    --accent: #ff416c;
+    --accent2: #ff4b2b;
+    --bg-light: #f0f4f8;
+}
+
+html {
+    user-select: none !important;
+}
+
+body {
+    font-family: sans-serif;
+    direction: rtl;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-light), #d9e4ec);
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.dropzone {
+    border: 3px dashed var(--primary);
+    border-radius: 25px;
+    padding: 60px;
+    margin: 0 auto 20px auto;
+    width: 350px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.05));
+    font-weight: bold;
+    color: var(--primary);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dropzone::before {
+    content: "⬆ کشیدن یا کلیک برای آپلود";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.dropzone.dragover {
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    border-color: #fff;
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    transform: scale(1.05);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    50% {
+        box-shadow: 0 12px 50px rgba(0, 0, 0, 0.5);
+    }
+}
+
+#previewImage {
+    max-width: 220px;
+    margin-top: 15px;
+    display: none;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.4s ease;
+    transition: 0.5s;
+}
+
+#previewImage:hover {
+    transform: translateY(-15px);
+    box-shadow: 1px 5px 28px 9px rgb(118 108 103);
+}
+
+#previewImageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#cropModal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+img {
+    -webkit-user-drag: none;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+}
+
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1
+    }
+
+    to {
+        opacity: 0
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes zoomOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+#modalContent {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    width: 520px;
+    margin: 60px auto;
+    padding: 20px;
+    animation: zoomIn 0.4s ease forwards;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    transition: all 0.3s;
+}
+
+#container {
+    position: relative;
+    display: inline-block;
+}
+
+#modalImage {
+    max-width: 100%;
+    display: block;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+#cropBox {
+    position: absolute;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    width: 200px;
+    height: 200px;
+    top: 50px;
+    left: 50px;
+    cursor: move;
+    box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    transition: all 0.2s ease;
+}
+
+#cropBox:hover {
+    box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.65), 0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+#cropBox::before,
+#cropBox::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(to right, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+    background-size: 33.33% 33.33%;
+    pointer-events: none;
+    border-radius: 12px;
+}
+
+#resizeHandle {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #fff;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    backdrop-filter: blur(3px);
+    bottom: -8px;
+    right: -8px;
+    cursor: nwse-resize;
+    transition: background 0.2s;
+}
+
+#resizeHandle:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.modal-btn {
+    margin-top: 15px;
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s;
+    margin-right: 10px;
+}
+
+#confirmCrop {
+    background: linear-gradient(135deg, #28a745, #7de08e);
+}
+
+#cancelCrop {
+    background: linear-gradient(135deg, #dc3545, #ff6f61);
+}
+
+.modal-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.modal-btn:active {
+    transform: scale(0.95);
+}
+
+#cropSize {
+    position: absolute;
+    top: -28px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 6px;
+    border-radius: 6px;
+    pointer-events: none;
+    font-weight: bold;
+}
